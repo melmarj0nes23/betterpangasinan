@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Statistics | Better Pangasinan</title>
+<meta name="description" content="Thirty provincial statistics and 48 LGU population comparisons with original units, census dates and sources." />
+<link rel="icon" type="image/svg+xml" href="logo.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="assets/style.css" />
+<link rel="stylesheet" href="assets/transparency.css" />
+<meta name="data-mode" content="production">
+</head>
+<body>
+<a class="skip-link" href="#main-content">Skip to main content</a>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">
+      <img src="logo.svg" alt="Better Pangasinan logo" width="48" height="48" />
+      <span class="brand-text">
+        <span class="top">Better Pangasinan</span>
+        <span class="bottom">Independent civic technology</span>
+      </span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <button class="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="primary-navigation">
+        <span class="sr-only">Menu</span>
+      </button>
+      <ul class="nav-links" id="primary-navigation">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="transparency.html">Transparency</a></li>
+        <li><a href="lgus.html">Explore Pangasinan</a></li>
+        <li><a href="government.html">Government</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+
+<main id="main-content" tabindex="-1">
+<link rel="stylesheet" href="assets/provincial-reference.css">
+<section class="page-hero"><div class="wrap"><span class="eyebrow">Read the period, not just the number</span><h1>Statistics</h1><p class="lede">Compare provincial population, economy, agriculture and fisheries observations with their original units and reporting periods. Explore the census trend or compare all 48 LGUs, with source notes available for every value.</p></div></section>
+<section class="section provincial-reference" data-reference="statistics"><div class="wrap">
+<nav class="pr-nav" aria-label="Provincial reference"><a href="government.html">Government</a><a href="hospitals.html">Hospitals and emergency</a><a href="history.html">History and culture</a></nav>
+<aside class="pr-note">Read each observation's period and unit: GDP is not government revenue, and missing values are not zero.</aside>
+<details class="pr-details"><summary>Research dates and publication review</summary><p>Supplied research was collected 2026-10-31 and reviewed for publication by the user, not independently verified against every underlying source. Census dates and original notes are retained. Collection dates are not census dates or a current-year estimate.</p></details>
+<div data-trend></div>
+<div data-lgu-scope role="status"></div>
+<form role="search"><label>Search statistics<input type="search" name="q" placeholder="Indicator, unit, period or source"></label><label>Collection<select name="collection"><option value="">All collections</option></select></label><button class="btn" type="submit">Search</button><button class="btn btn-outline" type="reset">Clear</button></form>
+<p data-status role="status" aria-live="polite">Loading source-backed statistics.</p><div data-results></div>
+<noscript><p>Interactive search requires JavaScript. <a href="data/provincial-reference.json">Read all observations and source notes as JSON.</a></p></noscript>
+</div></section><script src="assets/provincial-reference.js" defer></script>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand-col">
+        <div class="footer-brand">
+          <img src="logo.svg" alt="Better Pangasinan logo" width="48" height="48" />
+          <div>
+            <div class="name">Better Pangasinan</div>
+            <p>An independent, volunteer-led civic technology initiative for Pangasinan. Not an official government website; no government endorsement or formal affiliation is claimed.</p>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h5>Site</h5>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="transparency.html">Transparency</a></li>
+          <li><a href="lgus.html">Explore Pangasinan</a></li>
+          <li><a href="government.html">Government</a></li>
+          <li><a href="municipality-map.html">Municipality map</a></li>
+          <li><a href="hospitals.html">Hospitals &amp; hotlines</a></li>
+          <li><a href="history.html">History &amp; culture</a></li>
+          <li><a href="tourism.html">Tourism</a></li>
+          <li><a href="about.html">About</a></li>
+          <li><a href="projects.html">Projects &amp; Tools</a></li>
+          <li><a href="volunteer.html">Get Involved</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Official Sources</h5>
+        <ul>
+          <li><a href="https://www.dilg.gov.ph/" target="_blank" rel="noopener">Department of the Interior and Local Government</a></li>
+          <li><a href="https://pangasinan.gov.ph/" target="_blank" rel="noopener">Province of Pangasinan</a></li>
+          <li><a href="https://www.coa.gov.ph/" target="_blank" rel="noopener">Commission on Audit</a></li>
+        </ul>
+      </div>
+      <div>
+        <h5>Our Policies</h5>
+        <ul>
+          <li><a href="methodology.html">Methodology &amp; Sources</a></li>
+          <li><a href="privacy.html">Privacy</a></li>
+          <li><a href="corrections.html">Corrections</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>Public records need context. Check the cited source and reporting period before relying on a record.</p>
+    </div>
+  </div>
+</footer>
+
+
+<script src="assets/script.js"></script>
+<script src="assets/section-nav.js"></script>
+<script src="assets/lgu-links.js" defer></script>
+</body>
+</html>

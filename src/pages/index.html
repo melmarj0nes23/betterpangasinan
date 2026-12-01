@@ -1,0 +1,64 @@
+---
+title: Better Pangasinan | One Province. Open Information.
+description: Explore local government information, public spending, and projects across Pangasinan. An independent, source-driven civic transparency initiative.
+---
+<section class="hero">
+  <div class="wrap">
+    <span class="eyebrow">{{t:hero.eyebrow}}</span>
+    <h1>{{t:hero.title}}</h1>
+    <p class="lede">{{t:hero.description}}</p>
+    <div class="hero-actions">
+      <a class="btn btn-primary" href="lgus.html">{{t:hero.explore}} &rarr;</a>
+      <a class="btn btn-ghost" href="about.html">{{t:hero.about}}</a>
+    </div>
+  </div>
+  <div class="hero-divider" aria-hidden="true">
+    <svg viewBox="0 0 1440 110" preserveAspectRatio="none">
+      <path fill="#F3F6FA" d="M0,110 L0,70 Q0,70 60.0,55 Q120,40 180.0,58 Q240,75 310.0,52 Q380,30 450.0,48 Q520,65 590.0,45 Q660,25 740.0,42 Q820,60 900.0,40 Q980,20 1060.0,38 Q1140,55 1220.0,42 Q1300,30 1370.0,45 L1440,60 L1440,110 Z" />
+    </svg>
+  </div>
+</section>
+
+<section class="section section-alt" id="province-summary"><div class="wrap"><div class="section-head"><div class="section-eyebrow">Pangasinan, by the source</div><h2>One province. Every community.</h2></div><p data-province-status role="status">Loading the provincial overview.</p><div class="province-kpis" data-province-kpis></div><details class="province-source-details"><summary>Sources and reference dates</summary><p class="source-line" data-province-sources></p><a href="data/province-profile.json">Download the provincial reference data</a></details><noscript><p>Read the <a href="data/province-profile.json">provincial reference dataset</a> and <a href="data/lgus.json">LGU registry</a>.</p></noscript></div></section>
+
+<section class="section home-municipality-map" id="community-map"><div class="wrap">
+  <div class="section-head"><div class="section-eyebrow">Explore Pangasinan</div><h2>Find your city or municipality.</h2><p>Select a community to see its population, barangays and local information.</p></div>
+  <link rel="stylesheet" href="assets/lgu-map.css">
+  <div data-lgu-map data-map-mode="home"></div>
+  <noscript><p><a href="lgus.html">Browse all city and municipality profiles</a> or <a href="data/geography/municipalities.geojson">download the published boundaries and population attributes</a>.</p></noscript>
+  <script src="assets/lgu-map.js" defer></script>
+</div></section>
+
+<section class="section home-snapshot home-transparency" id="transparency-snapshot"><div class="wrap">
+  <div class="home-snapshot-heading"><span class="section-eyebrow">Public records, with context</span><h2>Follow the public budget.</h2><p>Explore budget proposals, historical appropriations, and the records behind them.</p></div>
+  <div class="home-transparency-grid">
+    <a class="home-feature" href="national-budget.html"><span class="home-feature-index" aria-hidden="true">01</span><h3>2027 Budget Proposals</h3><p>Compare published national budget proposals.</p><span class="home-feature-metric" data-home-metric="budget" hidden></span></a>
+    <a class="home-feature" href="historical-budget.html"><span class="home-feature-index" aria-hidden="true">02</span><h3>Historical Budgets</h3><p>Explore national appropriations from 2020-2026.</p><span class="home-feature-metric" data-home-metric="historical" hidden></span></a>
+    <a class="home-feature" href="budget-hearings.html"><span class="home-feature-index" aria-hidden="true">03</span><h3>Budget Hearings</h3><p>Explore documented discussions and source videos.</p><span class="home-feature-metric" data-home-metric="hearings" hidden></span></a>
+    <a class="home-feature" href="finances.html"><span class="home-feature-index" aria-hidden="true">04</span><h3>Local Public Finances</h3><p>Find available local financial records.</p><span class="home-feature-metric" data-home-metric="finances" hidden></span></a>
+  </div>
+  <div class="home-snapshot-actions"><a class="btn btn-primary" href="transparency.html">Explore Transparency</a><a href="national-budget.html">View 2027 Budget</a></div>
+  <p class="home-snapshot-note">Budget proposals and appropriations are not actual spending. <a href="methodology.html#national-budget-methodology">About the sources</a>.</p>
+</div></section>
+
+<section class="section home-snapshot home-government" id="government-snapshot"><div class="wrap home-government-layout">
+  <div class="home-snapshot-heading"><span class="section-eyebrow">Your government, closer</span><h2>Find the public information you need.</h2><p>Explore government offices, public services, and contacts across Pangasinan.</p><div class="home-snapshot-actions"><a class="btn btn-primary" href="government.html">Explore Government</a><a href="hospitals.html">Hospitals &amp; Emergency</a></div><p class="home-snapshot-note"><a href="https://www.pangasinan.gov.ph/" rel="noopener noreferrer">Official provincial website</a> / <a href="volunteer.html">Get involved</a></p></div>
+  <div class="home-government-grid">
+    <a class="home-government-feature" href="government.html"><svg class="home-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 9l9-6 9 6H3zm2 2v8m7-8v8m7-8v8M3 21h18"/></svg><div><h3>Government Offices</h3><p>Find provincial offices and public contact information.</p></div></a>
+    <a class="home-government-feature" href="hospitals.html"><svg class="home-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 21V4h14v17M3 21h18M12 7v6m-3-3h6m-5 11v-5h4v5"/></svg><div><h3>Hospitals &amp; Emergency</h3><p>Find hospitals, emergency contacts, and public assistance.</p></div></a>
+    <a class="home-government-feature" href="services.html"><svg class="home-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M5 4h14v17H5zM9 2h6v4H9zm-1 9h8m-8 4h8"/></svg><div><h3>Public Services</h3><p>Explore available services and where to request them.</p><span class="home-feature-metric" data-home-metric="services" hidden></span><small data-home-services-status></small></div></a>
+    <a class="home-government-feature" href="lgus.html"><svg class="home-feature-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><path d="M3 10l9-7 9 7M5 9v12h14V9m-10 12v-7h6v7"/></svg><div><h3>Your Local Government</h3><p>Explore information about your city or municipality.</p><span class="home-feature-metric" data-home-metric="lgus" hidden></span></div></a>
+  </div>
+</div></section>
+
+<section class="section home-public-knowledge" id="public-knowledge"><div class="wrap editorial-grid">
+  <div><div class="section-eyebrow">Public knowledge, open to all</div><h2>Useful information.<br>Without the runaround.</h2><p>For residents asking questions, students doing research, and communities working toward better governance.</p><a class="btn btn-outline" href="projects.html">Explore all public resources &rarr;</a></div>
+  <div class="resource-list">
+    <a href="legislation.html"><span><strong>Legislation &amp; governance</strong><small>Policies, ordinances, and public documents</small></span><span aria-hidden="true">&rarr;</span></a>
+    <a href="hospitals.html"><span><strong>Hospitals and emergency services</strong><small>Directory-listed contacts and original public sources</small></span><span aria-hidden="true">&rarr;</span></a>
+    <a href="statistics.html"><span><strong>Statistics &amp; comparisons</strong><small>Understand indicators and their methodology</small></span><span aria-hidden="true">&rarr;</span></a>
+    <a href="procurement.html"><span><strong>Procurement &amp; contracts</strong><small>Follow the links from procurement to projects</small></span><span aria-hidden="true">&rarr;</span></a>
+  </div>
+</div></section>
+<script src="assets/province.js" defer></script>
+<script src="assets/home-snapshot.js" defer></script>

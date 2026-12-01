@@ -1,0 +1,6 @@
+{
+  "name": "Better Pangasinan",
+  "description": "Independent civic information portal for Pangasinan, configured for Cloudflare Pages deployment.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
