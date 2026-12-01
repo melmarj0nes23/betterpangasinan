@@ -278,6 +278,12 @@ def build(mode: str = "production", output: Path | None = None, data_dir: Path |
                 "publisher": {
                     "@type": "Organization",
                     "name": "Better Pangasinan",
+                    "logo": {
+                        "@type": "ImageObject",
+                        "url": "assets/logo.png",
+                        "width": 512,
+                        "height": 512,
+                    },
                 },
             },
             ensure_ascii=True,
