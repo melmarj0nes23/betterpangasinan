@@ -32,7 +32,7 @@ def digest(value):
 
 def public_file_hash(value):
     """Hash the exact ASCII JSON bytes emitted by the static builder and CLI."""
-    encoded = (json.dumps(value, ensure_ascii=True, sort_keys=True, indent=2, allow_nan=False) + "\n").encode("utf-8")
+    encoded = (json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n").encode("utf-8")
     return hashlib.sha256(encoded).hexdigest()
 
 
@@ -52,7 +52,7 @@ def read_json(path):
 def write_json(path, value):
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(value, ensure_ascii=True, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
 
 
 def validate_schema(name, value):

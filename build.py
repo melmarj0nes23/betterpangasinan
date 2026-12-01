@@ -268,11 +268,27 @@ def build(mode: str = "production", output: Path | None = None, data_dir: Path |
     rendered = {}
     for page_path in page_files:
         meta, body = parse_page(page_path.read_text())
+        page_json_ld = json.dumps(
+            {
+                "@context": "https://schema.org",
+                "@type": "WebSite" if page_path.name == "index.html" else "WebPage",
+                "name": meta["title"],
+                "description": meta["description"],
+                "inLanguage": "en",
+                "publisher": {
+                    "@type": "Organization",
+                    "name": "Better Pangasinan",
+                },
+            },
+            ensure_ascii=True,
+            sort_keys=True,
+        ).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
         rendered_html = fill(
             base,
             {
                 "TITLE": html.escape(meta["title"], quote=True),
                 "DESCRIPTION": html.escape(meta["description"], quote=True),
+                "JSON_LD": page_json_ld,
                 "HEADER": header,
                 "SECTION_NAV": render_section_nav(meta),
                 "PROJECT_LOCATION_INDEX": json.dumps(location_index, ensure_ascii=True, sort_keys=True).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026"),
@@ -305,22 +321,22 @@ def build(mode: str = "production", output: Path | None = None, data_dir: Path |
                 shutil.copy2(asset, destination)
     if (ROOT / "logo.svg").exists():
         shutil.copy2(ROOT / "logo.svg", output / "logo.svg")
-    for cf_file in ("_headers", "_redirects"):
+    for cf_file in ("_headers", "_redirects", "site.webmanifest", "robots.txt"):
         cf_path = ROOT / "src" / cf_file
         if cf_path.exists():
             shutil.copy2(cf_path, output / cf_file)
     (output / "data").mkdir()
     for name, records in data.items():
-        (output / "data" / f"{name}.json").write_text(json.dumps(records, ensure_ascii=True, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
-    (output / "data" / "public.json").write_text(json.dumps(data, ensure_ascii=True, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        (output / "data" / f"{name}.json").write_text(json.dumps(records, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
+    (output / "data" / "public.json").write_text(json.dumps(data, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
     budget_output = output / "data" / "national-budget" / "2027"
     budget_output.mkdir(parents=True)
     for name, value in national_budget.items():
-        (budget_output / f"{name}.json").write_text(json.dumps(value, ensure_ascii=True, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        (budget_output / f"{name}.json").write_text(json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
     for relative, value in supplemental.items():
         destination = output / relative
         destination.parent.mkdir(parents=True, exist_ok=True)
-        destination.write_text(json.dumps(value, ensure_ascii=True, sort_keys=True, indent=2, allow_nan=False) + "\n", encoding="utf-8")
+        destination.write_text(json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False) + "\n", encoding="utf-8")
     if root_compatibility and mode == "production":
         for path in (output / "data").glob("*.json"):
             atomic_write(ROOT / "data" / path.name, path.read_bytes())
@@ -334,7 +350,7 @@ def build(mode: str = "production", output: Path | None = None, data_dir: Path |
             atomic_write(destination, (output / relative).read_bytes())
     if dictionary:
         (output / "locales").mkdir()
-        (output / "locales" / "en.json").write_text(json.dumps(dictionary, ensure_ascii=True, sort_keys=True, indent=2) + "\n", encoding="utf-8")
+        (output / "locales" / "en.json").write_text(json.dumps(dictionary, ensure_ascii=True, sort_keys=True, separators=(",", ":")) + "\n", encoding="utf-8")
     print(f"Built {len(rendered)} pages in {output} ({mode}).")
 
 
