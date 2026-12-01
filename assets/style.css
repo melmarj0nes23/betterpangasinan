@@ -37,15 +37,20 @@
   --radius: 4px;
 }
 
-#province-summary.section { padding: clamp(16px, 2.2vh, 28px) 0 clamp(14px, 2vh, 24px); }
-#province-summary .section-head { margin-inline: auto; text-align: center; margin-bottom: clamp(4px, 0.8vh, 10px); }
-#province-summary .section-eyebrow { font-size: clamp(11.5px, 1.5vh, 13px); margin-bottom: 4px; }
-#province-summary .section-head h2 { font-size: clamp(23px, min(2.8vw, 3.4vh), 32px); margin-bottom: 0; }
-#province-summary [data-province-status] { text-align: center; font-size: clamp(14.5px, min(1.3vw, 1.9vh), 16px); margin-bottom: clamp(10px, 1.4vh, 16px); }
-.province-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(10px, 1.4vh, 14px); font-family: var(--font-display); }
-.province-kpi { min-width: 0; padding: clamp(10px, 1.5vh, 16px) 14px; text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
-.province-kpi span, .province-kpi small { display: block; color: var(--ink-soft); font-size: clamp(12.5px, 1.6vh, 14px); line-height: 1.3; }
-.province-kpi strong { display: block; margin: clamp(3px, 0.5vh, 6px) 0; font-size: clamp(22px, min(2.8vw, 3.8vh), 34px); line-height: 1.15; color: var(--blue-deep); overflow-wrap: anywhere; }
+.home-fold { min-height: calc(100vh - max(var(--site-header-height, 67px), 64px)); min-height: calc(100dvh - max(var(--site-header-height, 67px), 64px)); display: flex; flex-direction: column; }
+.home-fold > .hero { flex: 0.9 1 auto; display: flex; flex-direction: column; justify-content: center; }
+.home-fold > #province-summary { flex: 1.1 1 auto; display: flex; flex-direction: column; justify-content: center; }
+.home-fold + .section { border-top: 1px solid var(--line); }
+#province-summary.section { padding: clamp(20px, 2.8vh, 36px) 0 clamp(18px, 2.5vh, 32px); }
+#province-summary .wrap { width: 100%; }
+#province-summary .section-head { margin-inline: auto; text-align: center; margin-bottom: clamp(6px, 1vh, 12px); }
+#province-summary .section-eyebrow { font-size: clamp(12px, 1.5vh, 13.5px); margin-bottom: 5px; }
+#province-summary .section-head h2 { font-size: clamp(24px, min(3vw, 3.6vh), 35px); margin-bottom: 0; }
+#province-summary [data-province-status] { text-align: center; font-size: clamp(15px, min(1.4vw, 2vh), 16.5px); margin-bottom: clamp(12px, 1.8vh, 20px); }
+.province-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(12px, 1.6vh, 16px); font-family: var(--font-display); }
+.province-kpi { min-width: 0; padding: clamp(12px, 1.8vh, 22px) 16px; text-align: center; background: var(--paper); border: 1px solid var(--line); border-radius: var(--radius); }
+.province-kpi span, .province-kpi small { display: block; color: var(--ink-soft); font-size: clamp(13px, 1.65vh, 14.5px); line-height: 1.35; }
+.province-kpi strong { display: block; margin: clamp(4px, 0.6vh, 8px) 0; font-size: clamp(24px, min(3vw, 4vh), 38px); line-height: 1.15; color: var(--blue-deep); overflow-wrap: anywhere; }
 .source-line { font-size: 13px; color: var(--ink-soft); overflow-wrap: anywhere; }
 .source-line a { display: inline-block; margin-right: 12px; }
 .explore-links { display: flex; flex-wrap: wrap; gap: 12px 24px; margin-bottom: 24px; font-family: var(--font-display); font-size: 14px; }
@@ -273,7 +278,8 @@ p {
 
 .hero .wrap {
   position: relative;
-  padding: clamp(18px, 2.4vh, 32px) 28px clamp(52px, 7vh, 76px);
+  width: 100%;
+  padding: clamp(20px, 3vh, 42px) 28px clamp(56px, 7.5vh, 88px);
   text-align: center;
   display: flex;
   flex-direction: column;
@@ -290,7 +296,7 @@ p {
   letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--gold);
-  margin-bottom: clamp(8px, 1.2vh, 14px);
+  margin-bottom: clamp(10px, 1.5vh, 16px);
 }
 
 .hero .eyebrow {
@@ -309,19 +315,19 @@ p {
 
 .hero h1 {
   color: #fff;
-  font-size: clamp(30px, min(4.6vw, 5.4vh), 56px);
+  font-size: clamp(32px, min(4.8vw, 5.8vh), 62px);
   max-width: 24ch;
   margin-inline: auto;
-  margin-bottom: 0.18em;
+  margin-bottom: 0.22em;
   letter-spacing: -0.02em;
 }
 
 .hero .lede {
-  max-width: 62ch;
+  max-width: 60ch;
   margin-inline: auto;
   margin-bottom: 0;
-  font-size: clamp(15.5px, min(1.5vw, 2.1vh), 19.5px);
-  line-height: 1.42;
+  font-size: clamp(16px, min(1.6vw, 2.2vh), 20.5px);
+  line-height: 1.45;
   font-family: var(--font-body);
   color: #e3ecf8;
 }
@@ -330,7 +336,7 @@ p {
   display: flex;
   justify-content: center;
   gap: 12px;
-  margin-top: clamp(14px, 2vh, 22px);
+  margin-top: clamp(16px, 2.4vh, 26px);
   flex-wrap: wrap;
 }
 
@@ -340,7 +346,7 @@ p {
   right: 0;
   bottom: -1px;
   width: 100%;
-  height: clamp(40px, 5.5vh, 52px);
+  height: clamp(44px, 6vh, 62px);
   line-height: 0;
 }
 
