@@ -73,7 +73,7 @@ html { scroll-behavior: auto; }
 .nb-office-card .nb-definition-list dd { margin: 4px 0 16px; }
 .nb-office-projects { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; font-weight: 600; }
 .nb-warning { border-left: 3px solid var(--gold-ink); padding: 8px 12px; background: var(--gold-soft); color: var(--ink); font-size: 13px; }
-.nb-editorial { max-width: 82ch; }
+.nb-editorial { max-width: 92ch; }
 .nb-editorial h2 { font-size: 28px; }
 .nb-editorial p { font-family: var(--font-body); font-size: 15px; line-height: 1.75; }
 .nb-faq > details, .nb-disclosure { border-bottom: 1px solid var(--line); padding: 8px 0; }

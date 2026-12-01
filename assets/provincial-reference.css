@@ -30,7 +30,7 @@ article.pr-record{border:1px solid var(--line,#dbe3ec);border-top:3px solid var(
 .pr-budget-filter{display:grid;gap:.4rem;flex:1 1 15rem;min-width:0}
 .provincial-reference meter{width:100%;max-width:20rem;accent-color:var(--blue-deep,#01407f)}
 .provincial-reference [data-status]{font-weight:600;font-size:.9rem}
-.pr-pagination{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin:1.5rem auto;max-width:72rem;padding-inline:1rem}
+.pr-pagination{display:flex;align-items:center;flex-wrap:wrap;gap:1rem;margin:1.5rem auto;max-width:var(--max-w,1360px);padding-inline:28px}
 .pr-profile-link{margin:.5rem 0 1rem}.provincial-reference [hidden]{display:none!important}
 .finance-hero{padding-block:36px}.finance-observations{padding-block:32px}.finance-ledger{padding-top:0}.finance-ledger summary{cursor:pointer;min-height:44px;padding-block:12px;font-family:var(--font-display);color:var(--blue-deep)}
 .provincial-reference :focus-visible{outline:3px solid var(--gold-ink,#8a6400);outline-offset:3px}
